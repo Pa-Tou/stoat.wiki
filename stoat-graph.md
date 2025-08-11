@@ -52,7 +52,7 @@ Note that for generic-sense paths, the sample name may be in the `LOCUS` field.
   
   The output format can be specified with `--output-format (tsv / fasta)`.
   
-  - The tsv output contains one locus per line. The format is defined on the [home page](https://github.com/Pa-Tou/stoat/?tab=readme-ov-file#output)
+  - The tsv output contains one locus per line. The format is the same as [stoat vcf](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output)
   
   - The fasta output produces a sequence for each path in each snarl.
     The description line is formatted:
