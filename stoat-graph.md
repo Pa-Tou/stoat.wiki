@@ -57,6 +57,9 @@ Note that for generic-sense paths, the sample name may be in the `LOCUS` field.
     
     The snarl name is formatted `snarl:start_id-end_id` and the sample and reference coordinates are formatted `path_name:start_offset-end_offset`.
     As with the tsv output, the reference coordinates use the real reference if possible, and any path if not.
+    If a snarl is not traversed by the reference path, then the reference coordinates will be for the lowest ancestor of the snarl traversed by the reference.
+
+
 - `--reference-sample`
 
     If there isn't a reference-sense path in the graph, the reference specified by `--reference-sample` will be used. 
