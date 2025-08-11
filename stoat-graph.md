@@ -1,4 +1,7 @@
 The `stoat graph` subcommand performs association tests on the haplotype paths of a graph.
+The input is a variation graph with haplotype paths and a set of samples of interest.
+Within each snarl, paths are partitioned based on the walk they take through the snarl.
+The set of path partitions and the set of samples of interest are tested to see if there is a significant association.
 
 
 ### Preparing the graph
@@ -7,8 +10,8 @@ The `stoat graph` subcommand performs association tests on the haplotype paths o
 The variation graph can be in `.hg`, `.pg`, or `.gbz` format (from [libbdsg](https://github.com/vgteam/libbdsg) and [gbwtgraph](https://github.com/jltsiren/gbwtgraph)).
 A graph in `.gfa` format can be converted to `.gbz` format and indexed using the script `convert_and_index_gfa.sh`. 
 
-```
-./scripts/convert_and_index_gfa.sh [input_graph_base] [output_graph_base] [reference_sample]
+```bash
+./scripts/convert_and_index_gfa.sh <input_graph_base> <output_graph_base> <reference_sample>
 ```
 
 The input `graph_base` should not include the extension `.gfa`.
@@ -19,8 +22,8 @@ It must match the sample/locus of one or more paths in the graph (See the [vg wi
 ### Running `stoat graph`
 
 The base command for finding associated snarls is:
-```
-stoat graph --graph [graph.hg] --distance-index [graph.dist] --samples-file [sample file]  
+```bash
+stoat graph --graph <graph.hg> --distance-index <graph.dist> --samples-file <sample file>  
 ```
 
 [sample file] must be a file containing sample names, one per line.
@@ -38,8 +41,6 @@ Note that for generic-sense paths, the sample name may be in the `LOCUS` field.
   `stoat graph` currently has only one method 
   
   - `paths`: The `paths` method uses the paths in the graph itself to find associations. 
-    Within each snarl, paths are partitioned based on the walk they take through the snarl.
-    If one partition matches exactly the set of samples of interest, then the snarl is considered to be associated.
 
 - `--test` 
 
