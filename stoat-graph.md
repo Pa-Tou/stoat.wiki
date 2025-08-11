@@ -35,13 +35,6 @@ Note that for generic-sense paths, the sample name may be in the `LOCUS` field.
 
 ### Options
 
-
-- `--method`
-
-  `stoat graph` currently has only one method 
-  
-  - `paths`: The `paths` method uses the paths in the graph itself to find associations. 
-
 - `--test` 
 
   There are currently two methods for testing snarls in a graph
