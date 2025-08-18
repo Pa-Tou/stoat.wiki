@@ -14,7 +14,7 @@ Optional file :
 - kinship : Kinship matrix file use in LMM analysis
 - covariate : Covariate file. Format: .txt or .tsv.
 - position gene : File containing the gene name, start and end gene position. Format: .txt or .tsv.
-- chromosome : Txt file that containt the reference chromosome haplotype name in the pangenome graph. Format: .txt or .tsv. (use : `vg paths -x <pg.full.pg> -R` to identify all haplotype name then select haplotype that you want to use as reference (idealy the ones use in the pangenome graph creation), if no chromosome file is provided, Stoat will automatically look for reference paths (Make sure your pangenome contains reference paths using :`vg paths -R -Lx <pg.full.pg>`)
+- chromosome : Txt file that containt the reference chromosome haplotype name in the pangenome graph. Format: .txt or .tsv. (use : `vg paths -x <pg.full.pg> -R` to identify all haplotype name then select haplotype that you want to use as reference (idealy the ones use in the pangenome graph creation), if no chromosome file is provided, Stoat will automatically look for reference haplotype (Make sure your pangenome contains reference using :`vg paths -R -Lx <pg.full.pg>`)
 
 VCF file :
 ```
