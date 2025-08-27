@@ -3,7 +3,9 @@
 
 Required files :
 - graph & dist : Pangenome graph file, formats accepted : .pg, .hg, .gg, .gbz. Distance file is generated from this Pangenome graph file with the command : `vg index -j`, format: .dist.
-OR 
+
+OR
+
 - snarl paths : Snarl path decomposition stoat output.
 
 - VCF pangenomique* : Merged VCF file, created using `vg pipeline` and bcftools merge, formats: .vcf or .vcf.gz. (ex : `bcftools merge -m none -Oz -o test`)
