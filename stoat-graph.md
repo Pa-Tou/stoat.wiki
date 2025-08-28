@@ -23,14 +23,12 @@ It must match the sample/locus of one or more paths in the graph (See the [vg wi
 
 The base command for finding associated snarls is:
 ```bash
-stoat graph --graph <graph.hg> --distance-index <graph.dist> --samples-file <sample file>  
+stoat graph --graph <graph.hg> --distance-index <graph.dist> --binary-pheno <sample phenotype file>  
 ```
 
-[sample file] must be a file containing sample names, one per line.
-`--sample-of-interest` may also be used to specify the samples with the trait of interest.
-It may be repeated multiple times.
+<sample phenotype file> is a TSV file with the header "FID IID PHENO". FID=Family ID, IDD=Sample ID, PHENO=Phenotype (1 or 2).
 The sample names must match the sample of a path in the graph.
-These can be found with `vg paths -M -x [graph].hg`.
+These can be found with `vg paths -M -x [graph]`.
 Note that for generic-sense paths, the sample name may be in the `LOCUS` field. 
 
 ### Options
