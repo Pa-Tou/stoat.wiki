@@ -1,0 +1,7 @@
+This tracks all PRs made since the last Stoat Report. 
+Ideally we should add a summary of each PR to be added to the report and clear the log once the report is done.
+
+## Changes since last report (27/08/25)
+
+* [#8](https://github.com/Pa-Tou/stoat/pull/8): Change the `stoat graph` subcommand to take the same binary phenotype file as `stoat vcf`
+* [#9](https://github.com/Pa-Tou/stoat/pull/9): Switch old uncompiled debug code to new logger
