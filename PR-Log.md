@@ -8,4 +8,5 @@ Ideally we should add a summary of each PR to be added to the report and clear t
 * [#9](https://github.com/Pa-Tou/stoat/pull/9): Switch old uncompiled debug code to new logger
 * [#10](https://github.com/Pa-Tou/stoat/pull/10): Refactor the partitioning code to use the same code path for regular snarls and irregular snarls. 
   * Also add a way to use `assert()` with the logger
-* [#11](https://github.com/Pa-Tou/stoat/pull/11): Handle special case collinearity lr, Remove BH & top variant file from natif stoat vcf/graph, add verbosity BH, remove LOG_FATAL replaced by throw, Add namespace stoat in stat_test.
+* [#11](https://github.com/Pa-Tou/stoat/pull/11): Handle special case collinearity lr, Remove BH & top variant file from natif stoat vcf/graph, add verbosity BH, remove LOG_FATAL replaced by throw, Add namespace stoat in stat_test.* 
+* [#12](https://github.com/Pa-Tou/stoat/pull/12): Change the actual stoat lr implementation by the mathematical one, correct filtration, handle new specific table regression case (pseudo inversion needed).
