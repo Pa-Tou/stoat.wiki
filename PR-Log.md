@@ -13,3 +13,4 @@ Ideally we should add a summary of each PR to be added to the report and clear t
 * [#15](https://github.com/Pa-Tou/stoat/pull/15): Fix bug in stoat graph looking at paths we didn't include
 * [#16](https://github.com/Pa-Tou/stoat/pull/16): Add a script for making the distance index with -w to try and force the top-level chain to include nodes with all sample haplotypes
   *This could be more flexible in choosing the nodes because if a path is fragmented it won't find any nodes, but it depends a lot on the graph and it works for now
+* [#17](https://github.com/Pa-Tou/stoat/pull/17): Add more robust parsing condition for VCF file and unify input graph arg
