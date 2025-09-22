@@ -15,3 +15,5 @@ Ideally we should add a summary of each PR to be added to the report and clear t
   *This could be more flexible in choosing the nodes because if a path is fragmented it won't find any nodes, but it depends a lot on the graph and it works for now
 * [#17](https://github.com/Pa-Tou/stoat/pull/17): Add more robust parsing condition for VCF file and unify input graph arg
 * [#18](https://github.com/Pa-Tou/stoat/pull/18): Make sure that all paths get indexed for the path position overlay
+* [#19](https://github.com/Pa-Tou/stoat/pull/19): Fix bug where BH correction overwrites a column
+
