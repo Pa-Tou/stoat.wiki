@@ -22,6 +22,35 @@ HG/PG to GBZ
 vg gbwt -x {graph-base}.[hg|pg] -E --gbz-format -g {graph-base}.gbz
 ```
 
+#### Graph path manipulation
+It is sometimes necessary to specify a reference sample for a graph.
+Output coordinates will be given on the reference sample.
+
+To find out which samples are present in the graph and the senses of their paths, first list all paths in the graph:
+```
+vg paths -M -x {graph-base}.[hg|pg|gbz]
+```
+
+Each path will have a [sense](https://github.com/vgteam/vg/wiki/Path-Metadata-Model) of either `REFERENCE`, `HAPLOTYPE`, or `GENERIC`.
+A locus/sample can be promoted form `GENERIC` to `HAPLOTYPE` sense, and from `HAPLOTYPE` to `REFERENCE` sense.
+
+For a `pg` or `hg`, a path can be promoted from `GENERIC` to `HAPLOTYPE` sense with:
+```
+vg convert --hap-locus [locus] --new-sample [locus] {graph-base}.[hg|ph] > {graph-base}.hap.vg
+```
+This will take the generic paths with the given locus and make them haplotype paths, with the locus name as the sample name
+Then promote a path from `HAPLOTYPE` to `REFERENCE` sense with:
+```
+vg convert --ref-sample [sample] {graph-base}.[hg|pg|hap.vg] > {graph-base}.ref.vg
+```
+Then convert back to hash- or packed-graph format and replace the original graph.
+
+For a `gbz`, convert a `HAPLOTYPE` sense path to `REFERENCE` sense with:
+```
+vg gbwt --set-tag "reference_samples={sample}" --gbz-format -g {graph-base}.gbz -Z ${GRAPH_BASE}.ref.gbz
+```
+See the [wiki](https://github.com/vgteam/vg/wiki/Changing-References#large-gbz-and-gbwt-files-with-many-haplotypes) for more details
+
 ### Snarl decomposition / distance index
 Stoat depends on the snarl decomposition of the graph, which is stored as part of the [distance index](https://github.com/vgteam/vg/wiki/Snarls-and-chains). Distances are not required in the index, but including them can speed up `stoat graph` because it allows snarls to be filtered based on size.
 
