@@ -47,7 +47,7 @@ Then convert back to hash- or packed-graph format and replace the original graph
 
 For a `gbz`, convert a `HAPLOTYPE` sense path to `REFERENCE` sense with:
 ```
-vg gbwt --set-tag "reference_samples={sample}" --gbz-format -g {graph-base}.gbz -Z ${GRAPH_BASE}.ref.gbz
+vg gbwt --set-tag "reference_samples={sample}" --gbz-format -g {graph-base}.ref.gbz -Z ${GRAPH_BASE}.gbz
 ```
 See the [wiki](https://github.com/vgteam/vg/wiki/Changing-References#large-gbz-and-gbwt-files-with-many-haplotypes) for more details
 
