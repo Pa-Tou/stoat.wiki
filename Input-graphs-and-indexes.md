@@ -23,7 +23,7 @@ vg gbwt -x {graph-base}.[hg|pg] -E --gbz-format -g {graph-base}.gbz
 ```
 
 
-GBZ to hg
+GBZ to HG
 ```
 vg convert -a {graph-base}.gbz > {graph-base}.hg
 ```
