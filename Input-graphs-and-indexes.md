@@ -22,6 +22,11 @@ HG/PG to GBZ
 vg gbwt -x {graph-base}.[hg|pg] -E --gbz-format -g {graph-base}.gbz
 ```
 
+
+GBZ to hg
+```
+vg convert -a {graph-base}.gbz > {graph-base}.hg
+```
 #### Graph path manipulation
 It is sometimes necessary to specify a reference sample for a graph.
 Output coordinates will be given on the reference sample.
