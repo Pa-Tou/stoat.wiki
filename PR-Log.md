@@ -16,6 +16,7 @@ Ideally we should add a summary of each PR to be added to the report and clear t
 * [#17](https://github.com/Pa-Tou/stoat/pull/17): Add more robust parsing condition for VCF file and unify input graph arg
 * [#18](https://github.com/Pa-Tou/stoat/pull/18): Make sure that all paths get indexed for the path position overlay
 * [#19](https://github.com/Pa-Tou/stoat/pull/19): Fix bug where BH correction overwrites a column
-* [#21](https://github.com/Pa-Tou/stoat/pull/19): Write snarl path partitions to a file and multithread stoat graph
+* [#21](https://github.com/Pa-Tou/stoat/pull/21): Write snarl path partitions to a file and multithread stoat graph
+* [#23](https://github.com/Pa-Tou/stoat/pull/23): Add MAF filtering for `stoat graph`
 
 
