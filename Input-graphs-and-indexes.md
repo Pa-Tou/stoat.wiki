@@ -2,6 +2,8 @@
 Stoat accepts graphs that implement the `handlegraph` interface from [libhandlegraph](github.com/vgteam/libhandlegraph). Specifically, it can use `.hg` and `.pg` formats from [libbdsg](https://github.com/vgteam/libbdsg), and `.gbz` format from [gbwtgraph](github.com/jltsiren/gbwtgraph). `GBZ` format is generally more efficient when there are many haplotype paths in the graph.
 Stoat does not accept graphs in `.gfa` format, but conversion between formats is possible using the [vg](https://github.com/vgteam/vg) format.
 
+Note that converting to GBZ format may change the node id space.
+
 GFA to PG
 ```
 vg convert -p -g {graph-base}.gfa > {graph-base}.pg
