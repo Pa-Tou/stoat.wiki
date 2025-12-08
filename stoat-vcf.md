@@ -2,16 +2,16 @@
 ## Input format file
 
 Required files :
-- graph & dist : Pangenome graph file, formats accepted : .pg, .hg, .gg, .gbz. Distance file is generated from this Pangenome graph file with the command : `vg index -j`, format: .dist.
+- graph & dist : Pangenome graph file, formats accepted : .pg, .hg, .gg, .gbz. The distance index is generated from this Pangenome graph file with the command : `vg index -j`, format: .dist.
 
 OR
 
 - snarl paths : Snarl path decomposition stoat output.
 
-- VCF pangenomique* : Merged VCF file, created using `vg pipeline` and bcftools merge, formats: .vcf or .vcf.gz. (ex : `bcftools merge -m none -Oz -o test`)
+- pangenomic VCF* : Merged VCF file, created using `vg pipeline` and bcftools merge, formats: .vcf or .vcf.gz. (ex : `bcftools merge -m id -Oz -o test`)
 - phenotype : phenotype file organise in three-column with FID (family/sample name), IID (sample name), and PHENO (integer/float). Binary phenotype [1 or 2]. Quantitative [-double max; +double max] Format: .txt or .tsv (tab-separated).
 
-*The VCF pangenomique is a VCF merged from a pangenomique mapping+calling, we recommand to use the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake)
+*The pangenomic VCF is a VCF merged from a pangenomic mapping+calling pipeline, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake)
 
 Conditionned file : 
 - position gene : File containing the gene name, start and end gene position. Format: .txt or .tsv.
@@ -69,45 +69,44 @@ gene_2	ref	200	10200
 - Use `stoat vcf` if you want to make a GWAS from a VCF file : 
 
 ```bash
-# decompose pangenome
-stoat vcf -p <pg.full.pg> -d <dist.dist> -o <paths.txt>
+# Write snarl information from graph to file in output_directory
+stoat vcf -g <pg.full.pg> -d <dist.dist> -o <output_directory>
 
-# binary trait with already decompose pangenome
-stoat vcf -s <paths.txt> -v <vcf_file.vcf.gz> -b <phenotype.txt> --chr <ref.tsv> -o output
+# binary trait with snarl information from previous step
+stoat vcf -s <paths.txt> -v <vcf_file.vcf.gz> -b <phenotype.txt> --chr <ref.tsv> -o <output directory>
 
-# decompose pangenome + binary trait
-stoat vcf -p <pg.full.pg> -d <dist.dist> -v <vcf_file.vcf.gz> -b <phenotype.txt> --chr <ref.tsv> -o output
+# Run GWAS with binary trait without writing intermediate snarl file
+stoat vcf -g <pg.full.pg> -d <dist.dist> -v <vcf_file.vcf.gz> -b <phenotype.txt> --chr <ref.tsv> -o <output directory>
 
-# decompose pangenome + quantative trait
-stoat vcf -p <pg.full.pg> -d <dist.dist> -v <vcf_file.vcf.gz> -q <phenotype.txt> --chr <ref.tsv> -o output
+# Run GWAS with quantitative trait without writing intermediate snarl file
+stoat vcf -p <pg.full.pg> -d <dist.dist> -v <vcf_file.vcf.gz> -q <phenotype.txt> --chr <ref.tsv> -o <output directory>
 ```
 
 Explanation of all options:
 ```text
--p, --pg FILE                Path to the packed graph file (.pg)
--d, --dist FILE              Path to the packed distance index file (.dist)
--v, --vcf FILE               Path to the VCF file (.vcf or .vcf.gz)
--s, --snarl FILE             Path to the snarl file (.txt or .tsv)
--r, --chr FILE               Path to the chromosome reference file (.txt)
--b, --binary FILE            Path to the binary phenotype group file (.txt or .tsv)
--q, --quantitative FILE      Path to the quantitative phenotype file (.txt or .tsv)
--e, --eqtl FILE              Path to the Expression Quantitative Trait Loci file (.txt or .tsv)
---make-bed                   Create plink format files (.bed, .bim, .fam)
---covariate FILE             Path to the covariate file (.txt or .tsv)
---covar-name NAME            Covariate column name(s) used for GWAS (comma-separated if multiple)
--k, --kinship FILE           Path to the kinship matrix file (.txt or .tsv)
--g, --gaf                    Generate a GAF file from GWAS results
---children INT               Max number of children per snarl in decomposition (default: 50)
---cycle INT                  Max number of authorized cycles in snarl decomposition (default: 1)
---path-length INT            Max number of nodes in paths during snarl decomposition (default: 10,000)
--G, --gene-position FILE     Path to the gene position file (.txt or .tsv)
--w, --windows-gene INT       Window length from gene boundaries for snarl inclusion in eQTL (default: 1,000,000)
--T, --table-threshold FLOAT  P-value threshold for regression table output (default: disabled)
---maf FLOAT                  Minimum allele frequency threshold (default: 0.01)
--t, --thread INT             Number of threads to use (default: 1)
--V, --verbose INT            Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace)\n"
--o, --output DIR             Output directory name (VCF GWAS mode)
--h, --help                   Print this help message
+  -g, --graph FILE             Path to the graph file (only Packed Graph works for now)
+  -d, --dist FILE              Path to the distance index file
+  -v, --vcf FILE               Path to the VCF file
+  -s, --snarl FILE             Path to the snarl file
+  -r, --chr FILE               Path to the chromosome reference file
+  -b, --binary FILE            Path to the binary phenotype group file
+  -q, --quantitative FILE      Path to the quantitative phenotype file
+  -e, --eqtl FILE              Path to the gene expression file (for eQTL analysis)
+  -c, --covariate FILE         Path to the covariate file
+  -C, --covar-name NAME        Covariate column name(s) used for GWAS
+  -G, --gaf                    Generate a GAF file from GWAS results
+  -I, --min-individuals INT    Minimum number of individuals per snarl [0]
+  -i, --children INT           Max number of children per snarl in decomposition [50]
+  -y, --cycle INT              Max number of authorized cycles in snarl decomposition [1]
+  -l, --path-length INT        Max number of nodes in paths during snarl decomposition [50]
+  -P, --gene-position FILE     Path to the gene position file
+  -w, --windows-gene INT       Window length from gene boundaries for snarl inclusion in eQTL [1,000,000]
+  -T, --table-threshold FLOAT  P-value threshold for regression table output [disabled]
+  -M, --maf FLOAT              Minimum allele frequency threshold [0.05]
+  -t, --threads INT            Number of threads to use [1]
+  -V, --verbose INT            Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace) [2]
+  -o, --output DIR             Output directory name
+  -h, --help                   Print this help message
 ```
 
 - Use `stoat graph` if you want to make a GWAS from a pangenome graph:
