@@ -58,7 +58,7 @@ Note that for generic-sense paths, the sample name may be in the `LOCUS` field.
     If a snarl is not traversed by the reference path, then the reference coordinates will be for the lowest ancestor of the snarl traversed by the reference.
 
 
-- `--reference-sample`
+- `--reference-chrs`
 
-    If there isn't a reference-sense path in the graph, the reference specified by `--reference-sample` will be used. 
-    If there is no reference-sense path and `--reference-sample` was not given, or if the reference did not traverse the variant, then any sample that traversed the variant may be used as `reference_path`. 
+    If there isn't a reference-sense path in the graph, the reference paths specified by `--reference-chrs` will be used. Note that these paths must be `REFERENCE`- or `GENERIC`-sense paths (See [Input graphs and indexes](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes)).
+    If there is no reference-sense path and `--reference-chrs` was not given, or if the reference did not traverse the variant, then any path that traversed the variant may be used as `reference`. 
