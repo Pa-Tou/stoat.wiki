@@ -39,6 +39,7 @@ vg paths -M -x {graph-base}.[hg|pg|gbz]
 ```
 
 Each path will have a [sense](https://github.com/vgteam/vg/wiki/Path-Metadata-Model) of either `REFERENCE`, `HAPLOTYPE`, or `GENERIC`.
+Note that **reference coordinates are only given relative to `REFERENCE`- or `GENERIC`-sense paths**. 
 A locus/sample can be promoted form `GENERIC` to `HAPLOTYPE` sense, and from `HAPLOTYPE` to `REFERENCE` sense.
 
 For a `pg` or `hg`, a path can be promoted from `GENERIC` to `HAPLOTYPE` sense with:
