@@ -11,7 +11,7 @@ OR
 - pangenomic VCF* : Merged VCF file, created using `vg pipeline` and bcftools merge, formats: .vcf or .vcf.gz. (ex : `bcftools merge -m id -Oz -o test`)
 - phenotype : phenotype file organise in three-column with FID (family/sample name), IID (sample name), and PHENO (integer/float). Binary phenotype [1 or 2]. Quantitative [-double max; +double max] Format: .txt or .tsv (tab-separated).
 
-*The pangenomic VCF is a VCF merged from a pangenomic mapping+calling pipeline, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake)
+*The pangenomic VCF is a VCF merged from a pangenomic mapping+calling pipeline, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake). Details on running this pipeline for `stoat vcf` can be found [here](https://github.com/Pa-Tou/stoat/wiki/Generating-the-VCF-input-for-%60stoat-vcf%60)
 
 Conditionned file : 
 - position gene : File containing the gene name, start and end gene position. Format: .txt or .tsv.
