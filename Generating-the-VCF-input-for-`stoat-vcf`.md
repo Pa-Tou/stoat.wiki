@@ -1,4 +1,4 @@
-`stoat vcf` takes as input a VCF file representing the variants present in a set of samples. These variants must be represented relative to the pangenome graph used by `stoat vcf`. To produce such a VCF, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake), specifically the [genotyping pipeline](https://github.com/vgteam/vg_snakemake?tab=readme-ov-file#genotype-variants-in-the-pangenome-from-short-reads-mapping) which uses `vg call` to genotype variants in the graph. 
+`stoat vcf` takes as input a VCF file representing the variants present in a set of samples. These variants must be represented relative to the pangenome graph used by `stoat vcf`. To produce such a VCF, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake), specifically the [genotyping pipeline](https://github.com/vgteam/vg_snakemake?tab=readme-ov-file#genotype-variants-in-the-pangenome-from-short-reads-mapping) which takes sequencing reads as input and uses `vg giraffe` and `vg call` to map reads and genotype variants in the graph. 
 
 ### Running the vg snakemake
 
