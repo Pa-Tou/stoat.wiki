@@ -1,4 +1,6 @@
-`stoat BHcorrect` is used to perform the Benjamini-Hochberg procedure and add the adjusted p-value to a tsv file produced by [`stoat vcf`](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf) or [`stoat graph`](https://github.com/Pa-Tou/stoat/wiki/stoat-graph). 
+*Might not work anymore?*
+
+`stoat BHcorrect` is used to perform the Benjamini-Hochberg procedure and add the adjusted p-value to a tsv file produced by [`stoat test`](https://github.com/Pa-Tou/stoat/wiki/stoat-test). 
 
 ## Usage
 ```

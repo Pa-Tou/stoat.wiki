@@ -1,10 +1,10 @@
-The `stoat graph` subcommand performs association tests on the haplotype paths of a graph.
-The input is a variation graph with haplotype paths and a set of samples of interest.
+The `stoat graph` subcommand retrieves the genotypes of the haplotype paths of a graph, for each snarl in the pangenome
+The input is a variation graph with haplotype paths.
 Within each snarl, paths are partitioned based on the walk they take through the snarl.
-The set of path partitions and the set of samples of interest are tested to see if there is a significant association.
 
+After running `stoat graph`, see [how to run `stoat test`](https://github.com/Pa-Tou/stoat/wiki/stoat-test) to perform the test between snarls and a phenotype.
 
-### Preparing the graph
+## Preparing the graph
 
 `stoat graph` takes as input a variation graph and a [distance index](https://github.com/vgteam/vg/wiki/Index-Types#distance-index).
 The variation graph can be in `.hg`, `.pg`, or `.gbz` format (from [libbdsg](https://github.com/vgteam/libbdsg) and [gbwtgraph](https://github.com/jltsiren/gbwtgraph)).
@@ -18,47 +18,44 @@ The input `graph_base` should not include the extension `.gfa`.
 `reference_sample` is used to specify which paths to use as reference paths, if they are not already present as reference-sense paths in the graph.
 It must match the sample/locus of one or more paths in the graph (See the [vg wiki](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)). 
 
+## Running `stoat graph`
 
-### Running `stoat graph`
+The base command for retrieving the snarls genotypes is:
 
-The base command for finding associated snarls is:
 ```bash
-stoat graph --graph <graph.hg> --distance-index <graph.dist> --binary-pheno <sample phenotype file>  
+stoat graph --graph <graph.hg> --distance-index <graph.dist> -o <output_directory>
 ```
 
-<sample phenotype file> is a TSV file with the header "FID IID PHENO". FID=Family ID, IDD=Sample ID, PHENO=Phenotype (1 or 2).
-The sample names must match the sample of a path in the graph.
-These can be found with `vg paths -M -x [graph]`.
-Note that for generic-sense paths, the sample name may be in the `LOCUS` field. 
+### Reference paths
 
-### Options
+If there isn't a reference-sense path in the graph, the reference paths specified by `--reference-chrs` will be used. 
+If there is no reference-sense path and `--reference-chrs` was not given, or if the reference did not traverse the variant, then any sample that traversed the variant may be used as reference path. 
 
-- `--test` 
+## Output
 
-  There are currently two methods for testing snarls in a graph
+The tsv output contains one locus per line. 
+It is the same format as [stoat vcf](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
 
-  - `exact`: A snarl passes the test if the paths going through it segregate exactly according to the samples provided. That is, all samples of interest take the same walk through the snarl and no other sample takes this walk.
-  - `chi2`: Chi2 (or Fisher's) test is done to determine association with the paths each sample takes.
+### `stoat graph` full list of arguments
 
-- `--output-format`
-  
-  The output format can be specified with `--output-format (tsv / fasta)`.
-  
-  - The tsv output contains one locus per line. The format is the same as [stoat vcf](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output)
-  
-  - The fasta output produces a sequence for each path in each snarl.
-    The description line is formatted:
-  
-    ```
-    >snarl_name|sample_coordinates|reference_coordinates
-    ```
-    
-    The snarl name is formatted `snarl:start_id-end_id` and the sample and reference coordinates are formatted `path_name:start_offset-end_offset`.
-    As with the tsv output, the reference coordinates use the real reference if possible, and any path if not.
-    If a snarl is not traversed by the reference path, then the reference coordinates will be for the lowest ancestor of the snarl traversed by the reference.
+```
+usage: stoat graph -g [graph] -d [distance index] [options]
+Retrieves snarl genotypes based on the haplotype paths present in the graph
 
+input:
+  -g, --graph FILE                   Use this graph (only hash graph works for now) (required)
+  -d, --distance-index FILE          Use this distance index (required if -s is not given)
 
-- `--reference-sample`
+output:
+  -o, --output DIR                   Output directory name [stoat_output]
+  -L, --allele-lengths               Find the lengths of alleles (they will be NA without this flag). This makes stoat slow.
+  -u, --no-bgzip                     Don't compress the output file with bgzip
 
-    If there isn't a reference-sense path in the graph, the reference specified by `--reference-sample` will be used. 
-    If there is no reference-sense path and `--reference-sample` was not given, or if the reference did not traverse the variant, then any sample that traversed the variant may be used as `reference_path`. 
+options:
+  -t, --threads N                    Number of threads to use
+  -V, --verbose INT                  Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace)
+  -l, --allele-size-limit INT        Don't report variants smaller than this [0]
+  -r, --reference-chrs FILE          Path to the chromosome reference file, one path name per line. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M).
+                                     If not given, use any reference-sense paths in the graph as the references
+  -h, --help                         Print this help message
+```
