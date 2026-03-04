@@ -36,7 +36,7 @@ If there is no reference-sense path and `--reference-chrs` was not given, or if 
 The tsv output contains one locus per line. 
 It is the same format as [stoat vcf](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
 
-### `stoat graph` full list of arguments
+## `stoat graph` full list of arguments
 
 ```
 usage: stoat graph -g [graph] -d [distance index] [options]
