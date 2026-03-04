@@ -3,10 +3,7 @@ Welcome to the STOAT wiki!
 # Preparing the graphs
 
 - [graph conversion and indexing](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes)
-
-# Preparing the VCF for `stoat vcf`
-
-More information about the genotyping pipeline and how to combine VCFs in the [`stoat vcf` page](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#genotyping-pipeline).
+- [generating the VCF input for `stoat vcf`](https://github.com/Pa-Tou/stoat/wiki/Generating-the-VCF-input-for-%60stoat-vcf%60)
 
 # Subcommands
 

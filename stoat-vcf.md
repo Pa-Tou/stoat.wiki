@@ -14,9 +14,8 @@ Two options:
 
 ### VCF with genotypes across samples
 
-A VCF file with the output of `vg call` merged across all samples with `bcftools merge -m id`. 
-See [Genotyping pipeline](#genotyping-pipeline) below. 
-The VCF can be uncompressed of gzipped.
+*The pangenomic VCF is a VCF merged from a pangenomic mapping+calling pipeline, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake). 
+Details on running this pipeline for `stoat vcf` can be found [here](https://github.com/Pa-Tou/stoat/wiki/Generating-the-VCF-input-for-%60stoat-vcf%60)
 
 For example, a VCF might look like:
 
@@ -26,28 +25,6 @@ Chr1	411	>1>9	CGATTATGGA	C,CGATTA,CGATT,CGA	396.121	PASS	LV=0;DP=1241;AT=>1>2>4>
 ```
 
 Note: The two essential INFO fields used by STOAT are: *LV* (to find the top-level snarl), and *AT* (to extract the allele traversals).
-
-#### Genotyping pipeline
-
-The VCF contains the genotypes predicted by `vg call` across all samples. 
-The pipeline to produce a VCF from sequences reads follows the typical mapping+calling approach.
-It has been packaged in a Snakemake workflow, see the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake).
-
-Briefly, reads are mapped with `vg giraffe`, the coverage is computed with `vg pack`, and genotypes are predicted with `vg call`.
-Minimal commands would look like:
-
-```
-vg giraffe -Z graph.gbz -t {threads} -f sampleXXX.R1.fq.gz -f sampleXXX.R2.fq.gz -o gaf | gzip > sampleXXX.reads.gaf.gz
-vg pack -x graph.gbz -g sampleXXX.reads.gaf.gz -Q 5 -t {threads} -o sampleXXX.cov.pack
-vg call -t {threads} -k sampleXXX.cov.pack -aA -s sampleXXX -z graph.gbz | bgzip > sampleXXX.vgcall.vcf.gz
-```
-
-The VCFs across several samples are then merged using `bcftools merge`, merging multi-allelic records by ID (`-m id`).
-For example, something like:
-
-```
-bcftools merge -m id sample1.vgcall.vcf.gz sample2.vgcall.vcf.gz sample3.vgcall.vcf.gz -Oz -o merged.vgcall.vcf.gz
-```
 
 ### Optional: reference chromosomes
 
