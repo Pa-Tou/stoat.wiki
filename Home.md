@@ -10,15 +10,15 @@ More information about the genotyping pipeline and how to combine VCFs in the [`
 
 # Subcommands
 
-- Retrieve snarl genotypes
+1. Retrieve snarl genotypes
     - [`stoat vcf`](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf) from a VCF
     - [`stoat graph`](https://github.com/Pa-Tou/stoat/wiki/stoat-graph) from the graph's embedded paths.
-- Test for association: [`stoat test`](https://github.com/Pa-Tou/stoat/wiki/stoat-test)
-- Post-processing
+1. Test for association: [`stoat test`](https://github.com/Pa-Tou/stoat/wiki/stoat-test)
+1. Post-processing
     - [`stoat BHcorrect`](https://github.com/Pa-Tou/stoat/wiki/stoat-BHcorrect) corrects for multiple testing using Benjamini-Hochberg.
-    - [`stoat change-ref`] changes the reference paths used in STOAT's output without having to rerun genotyping and testing.
+    - `stoat change-ref` changes the reference paths used in STOAT's output without having to rerun genotyping and testing.
 
-# Next
+# Next?
 
 - Page explaining the netgraph representation and how we write allele traversal through netgraphs.
 - FAQ? 
