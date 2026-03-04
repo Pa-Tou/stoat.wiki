@@ -1,7 +1,7 @@
 This tracks all PRs made since the last Stoat Report. 
-Ideally we should add a summary of each PR to be added to the report and clear the log once the report is done.
+Ideally we should add a summary of each PR to be added to the report.
 
-## Changes since last report (27/08/25)
+## PR History
 
 * [#7](https://github.com/Pa-Tou/stoat/pull/7): Simulation lr
 * [#8](https://github.com/Pa-Tou/stoat/pull/8): Change the `stoat graph` subcommand to take the same binary phenotype file as `stoat vcf`
