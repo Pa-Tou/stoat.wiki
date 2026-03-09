@@ -2,7 +2,7 @@ This page goes through the broad steps of the pipeline and where the code can be
 
 # Important classes
 - [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31): used to store per-snarl information. Both `stoat graph` and `stoat vcf` use [`SnarlDataCollection.fill_in_snarl_info()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L43-L60) for going through snarls, storing allele and genotype [information](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L160-L179), and [writing](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L95) the snarls and genotypes to an [intermediate file](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
-- [EdgeBySampleMatrix](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp): used to keep track of which edges in the graph are traversed by which samples, according to the VCF.
+- [EdgeBySampleMatrix](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp): used to keep track of which edges in the graph are traversed by which samples, according to the VCF. Can be [queried](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp#L45-L46) to find which samples are on a given path.
 - [FeatureBySampleTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L14-L56): generic class for storing per-sample information
    - [BinaryPhenotypeTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L93)
    - [QuantitativePhenotypeTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L94)
@@ -38,3 +38,7 @@ This is where all the statistics happens. It takes as input a phenotype file and
 2. The phenotype file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L198-L212) as the appropriate type of [`FeatureBySampleTable`](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp)
 3. Statistics are done using a [`SnarlAnalyzer`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_analyzer.hpp#L14) with some additional [stats functions](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp)
 4. The final output is written using a [`Writer`](https://github.com/Pa-Tou/stoat/blob/main/src/writer.hpp#L16-L17)
+
+# Common utilities
+- [types_and_structs.hpp](https://github.com/Pa-Tou/stoat/blob/main/src/types_and_structs.hpp)
+- [utils.hpp](https://github.com/Pa-Tou/stoat/blob/main/src/utils.hpp)
