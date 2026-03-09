@@ -1,8 +1,22 @@
 This page goes through the broad steps of the pipeline and where the code can be found. The general workflow of the pipeline is to run either `stoat graph` or `stoat vcf` to produce an intermediate genotype file, then run `stoat stats` to do the statistics on it.
 
-## [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp)
+# Important classes
+- [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31): used to store per-snarl information. Both `stoat graph` and `stoat vcf` use [`SnarlDataCollection.fill_in_snarl_info()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L43-L60) for going through snarls, storing allele and genotype [information](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L160-L179), and [writing](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L95) the snarls and genotypes to an [intermediate file](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
+- [EdgeBySampleMatrix](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp): used to keep track of which edges in the graph are traversed by which samples, according to the VCF.
+- [FeatureBySampleTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L14-L56): generic class for storing per-sample information
+   - [BinaryPhenotypeTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L93)
+   - [QuantitativePhenotypeTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L94)
+   - [GenotypeTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L173-L182)
+   - [CovariateTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L144)
+   - [GeneExpressionTable](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp#L155-L157)
+- [PathTraversal](https://github.com/Pa-Tou/stoat/blob/main/src/types_and_structs.hpp#L73-L74): represents a path through the graph/netgraph. Contains the walk and the minimum and maximum lengths that the path could take (the length could be different depending on paths through nested snarls).
+- [SnarlAnalyzer](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_analyzer.hpp): put all the data together and test it
+- Classes for doing statistics
+  - [FisherChi2](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp#L28)
+  - [LinearRegression](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp#L59)
+  - [LogisticRegression](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp#L77)
 
-The [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31) class is used to store per-snarl information. Both `stoat graph` and `stoat vcf` use [`SnarlDataCollection.fill_in_snarl_info()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L43-L60) for going through snarls, storing allele and genotype [information](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L160-L179), and [writing](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L95) the snarls and genotypes to an [intermediate file](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
+# Subcommand workflow
 
 ## [`stoat graph`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/graph.cpp)
 
@@ -14,7 +28,7 @@ The [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_da
 1. Fill in the `SnarlDataCollection` with walks through each snarl (the alleles for the snarl). This is done using the [`get_all_walks_through_snarl()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L113-L118) function.
 2. Find the genotypes of samples in the VCF by calling [`genotype_snarls_by_chr_from_vcf()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L128-L131)
    1. Parse the VCF with a [`VCFParser`](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L28-L36), optionally [resolving](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L84-L92) contradictions in the calls. 
-   2. Build a [`SampleByEdgeMatrix`](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp#L16-L19). This is build once per chromosome (or chunk of VCF, as long as chunks are non-overlapping along the top-level chain). For each sample, the matrix stores a boolean for whether or not the sample traverses each edge. The edges found from the VCF are added to the `SampleByEdgeMatrix` by calling [`load_vcf_chunk()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L456).
+   2. Build a [`EdgeBySampleMatrix`](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp#L16-L19). This is build once per chromosome (or chunk of VCF, as long as chunks are non-overlapping along the top-level chain). For each sample, the matrix stores a boolean for whether or not the sample traverses each edge. The edges found from the VCF are added to the `EdgeBySampleMatrix` by calling [`load_vcf_chunk()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L456).
     3. For each sample, assign an allele to each sample by calling [`add_alleles_by_sample()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L74-L82) with a [function](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L461-L470) that matches the alleles found in step 1 with the sample's path stored in the edge matrix.
 
 ## [`stoat test`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp)
