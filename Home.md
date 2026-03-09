@@ -13,7 +13,7 @@ Welcome to the STOAT wiki!
 1. Test for association: [`stoat test`](https://github.com/Pa-Tou/stoat/wiki/stoat-test)
 1. Post-processing
     - [`stoat BHcorrect`](https://github.com/Pa-Tou/stoat/wiki/stoat-BHcorrect) corrects for multiple testing using Benjamini-Hochberg.
-    - [`stoat change-ref`](https://github.com/Pa-Tou/stoat/wiki/stoat-change-ref) changes the reference paths used in STOAT's output without having to rerun genotyping and testing.
+    - [`stoat change-ref`](https://github.com/Pa-Tou/stoat/wiki/stoat-change%E2%80%90ref) changes the reference paths used in STOAT's output without having to rerun genotyping and testing.
 
 # Next?
 
