@@ -1,0 +1,26 @@
+This page goes through the broad steps of the pipeline and where the code can be found. The general workflow of the pipeline is to run either `stoat graph` or `stoat vcf` to produce an intermediate genotype file, then run `stoat stats` to do the statistics on it.
+
+## [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp)
+
+The [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31) class is used to store per-snarl information. Both `stoat graph` and `stoat vcf` use [`SnarlDataCollection.fill_in_snarl_info()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L43-L60) for going through snarls, storing allele and genotype [information](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L160-L179), and [writing](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L95) the snarls and genotypes to an intermediate file.
+
+## [`stoat graph`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/graph.cpp)
+
+`stoat graph` takes as input a graph with embedded haplotypes and for each snarl and partitions them based on the path they take through the snarl's netgraph. This is done by calling [`partition_embedded_paths_in_snarl()`](https://github.com/Pa-Tou/stoat/blob/main/src/path_partitioner.hpp#L15-L22) for each snarl. It then writes an intermediate snarl file containing the genotype for each embedded path.
+
+## [`stoat vcf`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp)
+
+`stoat vcf` runs through the snarls twice: [once](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp#L257) to find all possible paths through every snarl (the potential alleles), and a [second time](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp#L303) to match the samples in the VCF to the alleles found in the snarls. An intermediate snarl file can be written after each of these steps. The general algorithm is:
+1. Fill in the `SnarlDataCollection` with walks through each snarl (the alleles for the snarl). This is done using the [`get_all_walks_through_snarl()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L113-L118) function.
+2. Find the genotypes of samples in the VCF by calling [`genotype_snarls_by_chr_from_vcf()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L128-L131)
+   1. Parse the VCF with a [`VCFParser`](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L28-L36), optionally [resolving](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L84-L92) contradictions in the calls. 
+   2. Build a [`SampleByEdgeMatrix`](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp#L16-L19). This is build once per chromosome (or chunk of VCF, as long as chunks are non-overlapping along the top-level chain). For each sample, the matrix stores a boolean for whether or not the sample traverses each edge. The edges found from the VCF are added to the `SampleByEdgeMatrix` by calling [`load_vcf_chunk()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L456).
+    3. For each sample, assign an allele to each sample by calling [`add_alleles_by_sample()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L74-L82) with a [function](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L461-L470) that matches the alleles found in step 1 with the sample's path stored in the edge matrix.
+
+## [`stoat test`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp)
+
+This is where all the statistics happens. It takes as input a phenotype file and the intermediate genotype file from either `stoat graph` or `stoat vcf`.
+1. The genotypes file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L173) as a `SnarlDataCollection`
+2. The phenotype file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L198-L212) as the appropriate type of [`FeatureBySampleTable`](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp)
+3. Statistics are done using a [`SnarlAnalyzer`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_analyzer.hpp#L14) with some additional [stats functions](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp)
+4. The final output is written using a [`Writer`](https://github.com/Pa-Tou/stoat/blob/main/src/writer.hpp#L16-L17)
