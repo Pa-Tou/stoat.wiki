@@ -2,7 +2,7 @@ This page goes through the broad steps of the pipeline and where the code can be
 
 ## [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp)
 
-The [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31) class is used to store per-snarl information. Both `stoat graph` and `stoat vcf` use [`SnarlDataCollection.fill_in_snarl_info()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L43-L60) for going through snarls, storing allele and genotype [information](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L160-L179), and [writing](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L95) the snarls and genotypes to an intermediate file.
+The [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31) class is used to store per-snarl information. Both `stoat graph` and `stoat vcf` use [`SnarlDataCollection.fill_in_snarl_info()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L43-L60) for going through snarls, storing allele and genotype [information](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L160-L179), and [writing](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L95) the snarls and genotypes to an [intermediate file](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
 
 ## [`stoat graph`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/graph.cpp)
 
