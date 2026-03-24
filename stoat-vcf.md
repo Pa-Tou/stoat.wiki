@@ -17,6 +17,8 @@ Two options:
 *The pangenomic VCF is a VCF merged from a pangenomic mapping+calling pipeline, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake). 
 Details on running this pipeline for `stoat vcf` can be found [here](https://github.com/Pa-Tou/stoat/wiki/Generating-the-VCF-input-for-%60stoat-vcf%60)
 
+Note: Sorting the VCF using `bcftools sort` before running `stoat vcf` can improve runtime and reduce memory usage.
+
 For example, a VCF might look like:
 
 ```
