@@ -29,6 +29,6 @@ Ideally we should add a summary of each PR to be added to the report.
   *  New option in stoat vcf to try to resolve nested variants that might not be properly called in the top-level snarl.
   *  New subcommand change-ref to change the reference paths of STOAT's output file without having to rerun everything.
   *  Files are written as bgzipped TSV files by default to save disk space.
-
+* [#58](https://github.com/Pa-Tou/stoat/pull/58): Adding new log warning argument: number of time this warning as been seen, the goal is to stop printing on terminal warning after N time (where N is 5 for now) BUT still conserve all warning in the log file. Also add information/log info concerning snarl number found, paths found, etc ...
 
 
