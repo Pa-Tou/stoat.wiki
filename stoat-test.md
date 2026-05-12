@@ -172,12 +172,12 @@ It contains the following columns are common to all tests:
 When `-m chi2` is used (binary phenotype, no covariates), the output will include: 
 
 - **P_FISHER**/**P_CHI2**: P-values calculated using Fisher's exact test (if two alleles) or the Chi-squared test.
-- **GROUP_PATHS** encodes the allele distribution across the two phenotype groups for each path in a snarl. Each entry is formatted as `X:Y,X':Y',...` where `X:Y` represents one path (allele), with `X` being the count of samples in group 0 and `Y` in group 1. Commas separate multiple paths (alleles) within the same snarl. 
+- **ALLELE_COUNT_PER_PHENO** encodes the allele distribution across the two phenotype groups for each path in a snarl. Each entry is formatted as `X:Y,X':Y',...` where `X:Y` represents one path (allele), with `X` being the count of samples in group 0 and `Y` in group 1. Commas separate multiple paths (alleles) within the same snarl. 
 
 Otherwise, the output will include:
 
 - **P**: P-values calculated using the regression model.
-- **ALLELE_PATHS**: for each allele, how many samples take this allele. Comma separated list.
+- **ALLELE_COUNT**: for each allele, how many samples take this allele. Comma separated list.
 
 For an eQTL study, an additional *GENE* column will be present.
 
