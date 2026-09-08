@@ -2,6 +2,8 @@ Welcome to the STOAT wiki!
 
 # Preparing the graphs
 
+**NOTE**: STOAT does not support distance indexes built with version of vg more recent than v1.69.0
+
 - [graph conversion and indexing](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes)
 - [generating the VCF input for `stoat vcf`](https://github.com/Pa-Tou/stoat/wiki/Generating-the-VCF-input-for-%60stoat-vcf%60)
 
