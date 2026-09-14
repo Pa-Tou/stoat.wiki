@@ -8,15 +8,7 @@ After running `stoat graph`, see [how to run `stoat test`](https://github.com/Pa
 
 `stoat graph` takes as input a variation graph and a [distance index](https://github.com/vgteam/vg/wiki/Index-Types#distance-index).
 The variation graph can be in `.hg`, `.pg`, or `.gbz` format (from [libbdsg](https://github.com/vgteam/libbdsg) and [gbwtgraph](https://github.com/jltsiren/gbwtgraph)).
-A graph in `.gfa` format can be converted to `.gbz` format and indexed using the script `convert_and_index_gfa.sh`. 
-
-```bash
-./scripts/convert_and_index_gfa.sh <input_graph_base> <output_graph_base> <reference_sample>
-```
-
-The input `graph_base` should not include the extension `.gfa`.
-`reference_sample` is used to specify which paths to use as reference paths, if they are not already present as reference-sense paths in the graph.
-It must match the sample/locus of one or more paths in the graph (See the [vg wiki](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)). 
+Instructions for converting between graph formats and building the distance index can be found [here](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes)
 
 ## Running `stoat graph`
 
