@@ -4,7 +4,7 @@ Welcome to the STOAT wiki!
 
 STOAT can be installed on **Linux** or **macOS**. Follow the appropriate guide below to install the required dependencies and build STOAT:
 
-**NOTE** STOAT does not support static compilation (for now).
+**NOTE**: STOAT does not support static compilation (for now).
 
 * [Linux & macOS installation](https://github.com/Pa-Tou/stoat/wiki/Installation-(Linux-&-MacOS))
 
