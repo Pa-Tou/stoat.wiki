@@ -17,7 +17,7 @@ sudo apt-get install build-essential cmake pkg-config \
 
 ### macOS
 
-STOAT uses [[Homebrew](https://brew.sh/)](https://brew.sh/) for some of its dependencies.
+STOAT uses [Homebrew](https://brew.sh/) for some of its dependencies.
 
 Install the required Homebrew packages:
 
