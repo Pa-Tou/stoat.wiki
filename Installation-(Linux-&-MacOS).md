@@ -83,9 +83,9 @@ These variables must be set before configuring STOAT.
 
 ### Optional dependencies
 
-* [[vg](https://github.com/vgteam/vg)](https://github.com/vgteam/vg) — optional
+* [vg](https://github.com/vgteam/vg) — optional
 
-STOAT uses [[libbdsg](https://github.com/vgteam/libbdsg)](https://github.com/vgteam/libbdsg) and [[libvgio](https://github.com/vgteam/libvgio)](https://github.com/vgteam/libvgio), both of which depend on [[libhandlegraph](https://github.com/vgteam/libhandlegraph)](https://github.com/vgteam/libhandlegraph).
+STOAT uses [libbdsg](https://github.com/vgteam/libbdsg) and [libvgio](https://github.com/vgteam/libvgio), both of which depend on [libhandlegraph](https://github.com/vgteam/libhandlegraph).
 
 STOAT uses its own copies of these libraries. However, if compatible libraries are already installed on your system, version conflicts may occur. In general, the latest versions of these tools should work.
 
@@ -93,8 +93,8 @@ STOAT uses its own copies of these libraries. However, if compatible libraries a
 
 STOAT can also be built and run using Docker.
 
-* https://github.com/Pa-Tou/stoat/blob/main/Dockerfile
-* Docker image on [[Quay.io](https://quay.io/repository/patou/stoat?tab=tags)](https://quay.io/repository/patou/stoat?tab=tags): `quay.io/patou/stoat`
+* [Dockerfile](https://github.com/Pa-Tou/stoat/blob/main/Dockerfile)
+* Docker image on [Quay.io](https://quay.io/repository/patou/stoat?tab=tags): `quay.io/patou/stoat`
 
 ## Build
 
