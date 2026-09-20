@@ -48,10 +48,8 @@ cd stoat
 Create the build directory and compile STOAT:
 
 ```bash
-mkdir build
-cd build
-cmake ..
-make -j 4
+cmake -S . -B build
+cmake --build build --parallel
 ```
 
 The `stoat` binary will be created in `stoat/bin`.
