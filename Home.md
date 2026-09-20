@@ -4,8 +4,8 @@ Welcome to the STOAT wiki!
 
 STOAT can be installed on **Linux** or **macOS**. Follow the appropriate guide below to install the required dependencies and build STOAT:
 
-* [[Linux installation](https://github.com/Pa-Tou/stoat/wiki/Installation-on-Linux)](https://github.com/Pa-Tou/stoat/wiki/Installation-on-Linux)
-* [[macOS installation](https://github.com/Pa-Tou/stoat/wiki/Installation-on-macOS)](https://github.com/Pa-Tou/stoat/wiki/Installation-on-macOS)
+* [Linux installation](https://github.com/Pa-Tou/stoat/wiki/Installation-on-Linux)
+* [macOS installation](https://github.com/Pa-Tou/stoat/wiki/Installation-on-macOS)
 
 # Preparing the graphs
 
