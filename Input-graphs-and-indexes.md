@@ -98,3 +98,9 @@ To force the the snarls to be more regular, we can provide hints to the indexer 
 ```
 vg index -j {graph-base}.dist $(python3 indexing_scripts/get_snarl_backbone_nodes.py {graph-base}.[pg|hg]) {graph-base}.[pg|hg|gbz]
 ```
+
+### R-index
+The r-index significantly speeds up computation with a gbz. The r-index can be build with 
+```
+vg gbwt -r {graph_base}.ri -Z {graph_base}.gbz 
+```
