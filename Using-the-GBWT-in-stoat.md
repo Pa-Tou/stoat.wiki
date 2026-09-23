@@ -27,14 +27,17 @@ Each node `v`'s BWT has a local alphabet Σv , comprising of the nodes `w` for w
 For example, node 4's alphabet would be {5, 6}, which are encoded as 0 and 1.
 The top part of the node record shows, for node `v`, for each subsequent node `w`, the pair `(w, BWT.rank(v,w))`, where `BWT.rank(v,w)` is the number of occurrences of the edge `(v',w)` where `v'` comes before `v` in the ordering of nodes.
 That is, for all nodes before `v`, how many have edges to `w`.
+For node 4, the two subsequent nodes are 5 and 6. Node 5 has one edge entering it that comes from a node with id less than 4.
 
-The bottom part shows the subset of the BWT stored for this node, encoded as a pair of node id and run length.
+The bottom part shows the subset of the BWT stored for this node, using the node's local encoding of the alphabet, Σv, rather than the node id itself.
 In a regular BWT, the BWT is sorted by the right context of each character.
 Since a GBWT is a BWT of the reverse paths, the BWT is sorted by the left context, meaning that the haplotypes in a node are ordered by where they came from (I think).
 Since nodes that come from the same incoming node tend to take the same outgoing node, we will have *runs* of haplotypes that have the same outgoing node.
-The BWT for a node is encoded as a pair of outgoing node and the number of haplotypes in the run that take the same next node.
+The BWT for a node is encoded as a pair of outgoing node and the number of haplotypes in the run that take the same next node (internally but maybe that doesn't matter for the interface).
 
 In this way, a position on a haplotype can be identified by its node id, and the offset in the list of haplotypes stored on the node.
+A range of offsets in the list of haplotypes refers to a group of consecutive haplotypes.
+Since the haplotypes are ordered, consecutive haplotypes generally share a similar path leading to the given node.
 
 ### r-index
 The r-index is used to answer the `locate()` query using a small amount of memory.
