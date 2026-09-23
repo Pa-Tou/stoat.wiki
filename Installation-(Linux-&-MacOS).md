@@ -15,7 +15,7 @@ sudo apt-get install build-essential cmake pkg-config \
     libboost-all-dev libhts-dev valgrind
 ```
 
-### macOS
+### macOS (intel chips)
 
 STOAT uses [Homebrew](https://brew.sh/) for some of its dependencies.
 
