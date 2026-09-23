@@ -9,7 +9,7 @@ This page only explains the GBWT so I recommend watching Ben Langmead's Burrows 
 A lot of the documentation about the GBWT interface uses vocabulary from the FM index so it's useful to understand.
 
 ## Data structures
-The GBWT library includes a run-length encoded BWT, FM-index, and (optionally) and r-index but I'm just going to explain the parts I think are necessary to understand the interface.
+The GBWT library includes a run-length encoded BWT, FM-index, and (optionally) r-index but I'm just going to explain the parts I think are necessary to understand the interface.
 
 Papers:
 - PBWT: https://doi.org/10.1093/bioinformatics/btu014
@@ -17,7 +17,7 @@ Papers:
 - GBWT: https://doi.org/10.1093/bioinformatics/btz575
 
 ### GBWT
-The GBWT is essentially an FM index of the concatinated haplotypes (encoded as a sequence of node ids, with 0 as the end marker), with the BWT split up into nodes.
+The GBWT is essentially an FM index of the concatenated haplotypes (encoded as a sequence of node ids, with 0 as the end marker), with the BWT split up into nodes.
 For each node, the GBWT stores the subset of the BWT that encodes the prefixes ending at that node, meaning that for each haplotype traversing a given node, the node record stores the next node in the haplotype.
 
 <img width="654" height="501" alt="image" src="https://github.com/user-attachments/assets/fda8ee9f-9b05-4333-be9a-7c9f92c9b89d" />
