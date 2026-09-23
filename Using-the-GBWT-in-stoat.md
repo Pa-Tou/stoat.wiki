@@ -42,7 +42,7 @@ Since the haplotypes are ordered, consecutive haplotypes generally share a simil
 ### r-index
 The r-index is used to answer the `locate()` query using a small amount of memory.
 `locate()` is used to find all occurrences of a pattern in the original text.
-This is done by storing a subset of the suffix array, specifically the first and last occurrences of a character in a run of characters in the BWT.
+This is done by storing a subset of the suffix array, specifically the first (and last?) occurrences of a character in a run of characters in the BWT.
 This lets us go from an entry in the BWT to its location in the original text.
 
 ## GBWT interface
@@ -63,7 +63,24 @@ This is how I think the [r-index](https://github.com/jltsiren/gbwt/wiki/Fast-Loc
 
 Functions:
 - **`find()`**: This works as the GBWT's `find()` to get a search state from a node, and additionally finds the entry in the Suffix Array corresponding to the first occurrence in the range of the search state. This suffix array entry is what is used to go from a location in the BWT back to a location in the original text (the haplotypes).
-- **`extend(search_state, first)`**: As above, extends the GBWT's `extend()` to find the first entry in the Suffix Array (`first`).
-- **`seqID()`**: get the path identifier from suffix array offset
-- **`seqOffset()`**: get the sequence offset from suffix array offset
-- **`locateNext()`**: Given an offset in the suffix array, get the next offset in the interval. As far as I can tell, a contiguous range in the BWT of a node will be contiguous in the suffix array so we can use this to get everything in the search state's range.
+- **`extend(search_state, first)`**: As above, extends the GBWT's `extend()` to find the first entry in the Suffix Array (`first`). Note that first is a reference and its value must be the previous suffix array entry found using `find()` or `extend()`, and this will update its value to be the new suffix array entry. 
+- **`seqId()`**: get the path identifier from a suffix array value
+  - The suffix array value is an index into the original text, which is all the path sequences concatinated so since they are forced to have the same length, this function can get the id and offset along the path using [div and mod](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h#L158). 
+- **`seqOffset()`**: get the sequence offset from a suffix array value
+- **`locateNext()`**: Given a value in the suffix array, get the next offset in the interval. As far as I can tell, a contiguous range in the BWT of a node will be contiguous in the suffix array so we can use this to get everything in the search state's range.
+
+### Getting path information from an identifier
+A path identifier can be found using the `locate()` function with the GBWT, or with the `seqId()` function with `FastLocate`.
+The metadata for each path identifier is stored in the GBWT's [Metadata class](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/metadata.h#L67).
+The metadata can be retrieved using functions like `get_path_sense()` and `get_path_sample_name()` defined by the [gbwtgraph](https://github.com/jltsiren/gbwtgraph/blob/e27bc439cf110ac8cca89fcecacda993d2c9df70/include/gbwtgraph/utils.h#L194-L197).
+
+Here is how we get the path name from the GBWT's path identifier (based on how they do it in vg):
+```
+handlegraph::PathSense sense = gbwtgraph::get_path_sense(gbwt, gbwt_path_id, gbwt_reference_samples);
+std::string path_name = handlegraph::PathMetadata::create_path_name(sense,
+                                                                    gbwtgraph::get_path_sample_name(gbwt, gbwt_path_id, sense),
+                                                                    gbwtgraph::get_path_locus_name(gbwt, gbwt_path_id, sense),
+                                                                    gbwtgraph::get_path_haplotype(gbwt, gbwt_path_id, sense),
+                                                                    gbwtgraph::get_path_phase_block(gbwt, gbwt_path_id, sense),
+                                                                    gbwtgraph::get_path_subrange(gbwt, gbwt_path_id, sense)); 
+```
