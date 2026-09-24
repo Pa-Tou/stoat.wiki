@@ -25,6 +25,11 @@ STOAT can be installed on **Linux** or **macOS**. Follow the appropriate guide b
     - [`stoat BHcorrect`](https://github.com/Pa-Tou/stoat/wiki/stoat-BHcorrect) corrects for multiple testing using Benjamini-Hochberg.
     - [`stoat change-ref`](https://github.com/Pa-Tou/stoat/wiki/stoat-change%E2%80%90ref) changes the reference paths used in STOAT's output without having to rerun genotyping and testing.
 
+
+# Understanding the code
+- [Code overview](https://github.com/Pa-Tou/stoat/wiki/Code-overview)
+- [Using the GBWT and r-index](https://github.com/Pa-Tou/stoat/wiki/Using-the-GBWT-in-stoat)
+
 # Next?
 
 - Page explaining the netgraph representation and how we write allele traversal through netgraphs.
