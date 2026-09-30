@@ -17,8 +17,8 @@ Papers:
 - GBWT: https://doi.org/10.1093/bioinformatics/btz575
 
 ### GBWT
-The GBWT is essentially an FM index of the concatenated haplotypes (encoded as a sequence of node ids, with 0 as the end marker), with the BWT split up into nodes.
-For each node, the GBWT stores the subset of the BWT that encodes the prefixes ending at that node, meaning that for each haplotype traversing a given node, the node record stores the next node in the haplotype.
+The GBWT is essentially an FM index of the concatenated haplotypes (encoded as a sequence of node ids, with 0 as the end marker, and actually stored in reverse order), with the BWT split up into nodes.
+For each node, the GBWT stores the subset of the BWT that encodes the reverse prefixes ending at that node, meaning that for each haplotype traversing a given node, the node record stores the next node in the haplotype.
 
 <img width="654" height="501" alt="image" src="https://github.com/user-attachments/assets/fda8ee9f-9b05-4333-be9a-7c9f92c9b89d" />
 
@@ -31,12 +31,13 @@ For node 4, the two subsequent nodes are 5 and 6. Node 5 has one edge entering i
 
 The bottom part shows the subset of the BWT stored for this node, using the node's local encoding of the alphabet, Σv, rather than the node id itself.
 In a regular BWT, the BWT is sorted by the right context of each character.
-Since a GBWT is a BWT of the reverse paths, the BWT is sorted by the left context, meaning that the haplotypes in a node are ordered by where they came from (I think).
+Since a GBWT is a BWT of the reverse paths, the BWT is sorted by the left context (the reverse prefix ending at a given node), meaning that the haplotypes in a node are ordered by where they came from (I think).
+For example, the paths going into node 7 from node 5 are consecutive in 7's BWT, since they have the same reverse prefix (>7>5).
 Since nodes that come from the same incoming node tend to take the same outgoing node, we will have *runs* of haplotypes that have the same outgoing node.
 The BWT for a node is encoded as a pair of outgoing node and the number of haplotypes in the run that take the same next node (internally but maybe that doesn't matter for the interface).
 
 In this way, a position on a haplotype can be identified by its node id, and the offset in the list of haplotypes stored on the node.
-A range of offsets in the list of haplotypes refers to a group of consecutive haplotypes.
+A range of offsets in the list of haplotypes refers to a group of haplotypes that are consecutive in the BWT.
 Since the haplotypes are ordered, consecutive haplotypes generally share a similar path leading to the given node.
 
 ### r-index
@@ -55,7 +56,7 @@ Since the haplotypes traversing a node are sorted by the incoming edges, a range
 
 Useful functions:
 - **[`find()`](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h#L108)**: Given a node, get the associated search state covering all haplotypes through the node
-- **`extend()`**: A search state can be `extend()`ed to a next node walking out from the current node, which will return a new search state pointing to the next node, with the range corresponding to the subset of the original range that followed this edge to the next node.
+- **`extend()`**: A search state can be `extend()`ed to a next node walking out from the current node, which will return a new search state pointing to the next node, with the range corresponding to the subset of the original range that followed this edge to the next node. Thus running a series of `extend()`s from a node along a walk will gradually narrow down the range of haplotypes to those that followed this walk.
 - **`locate()`**: For a regular GBWT, `locate()` finds the path identifiers of the search state. Does not find the actual location of the node in a haplotype path, just which haplotype it's on
 
 ### FastLocate (r-index)
@@ -63,11 +64,12 @@ This is how I think the [r-index](https://github.com/jltsiren/gbwt/wiki/Fast-Loc
 
 Functions:
 - **`find()`**: This works as the GBWT's `find()` to get a search state from a node, and additionally finds the entry in the Suffix Array corresponding to the first occurrence in the range of the search state. This suffix array entry is what is used to go from a location in the BWT back to a location in the original text (the haplotypes).
-- **`extend(search_state, first)`**: As above, extends the GBWT's `extend()` to find the first entry in the Suffix Array (`first`). Note that first is a reference and its value must be the previous suffix array entry found using `find()` or `extend()`, and this will update its value to be the new suffix array entry. 
+- **`extend(search_state, first)`**: As above, extends the GBWT's `extend()` to find the first entry in the Suffix Array (`first`). Note that `first` is a reference and its value must be the previous suffix array entry found using `find()` or `extend()`, and this will update its value to be the new suffix array entry. 
 - **`seqId()`**: get the path identifier from a suffix array value
-  - The suffix array value is an index into the original text, which is all the path sequences concatinated so since they are forced to have the same length, this function can get the id and offset along the path using [div and mod](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h#L158). 
+  - How it works: The suffix array value is an index into the original text, which is all the path sequences concatinated so since they are forced to have the same length, this `seqID()` and `seqOffset()` can get the id and offset along the path using [div and mod](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h#L158). 
 - **`seqOffset()`**: get the sequence offset from a suffix array value
-- **`locateNext()`**: Given a value in the suffix array, get the next offset in the interval. As far as I can tell, a contiguous range in the BWT of a node will be contiguous in the suffix array so we can use this to get everything in the search state's range.
+  - How it works: The suffix array value is an index into the original text, which is all the path sequences concatinated so since they are forced to have the same length, this `seqID()` and `seqOffset()` can get the id and offset along the path using [div and mod](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/fast_locate.h#L158). 
+- **`locateNext()`**: Given a value in the suffix array, get the next offset in the interval. As far as I can tell, a contiguous range in the BWT of a node will be contiguous in the suffix array so we can use this to get everything in the search state's range. Running `locateNext()` for a search state's range is the same as `decompressSA()` (I think).
 
 ### Getting path information from an identifier
 A path identifier can be found using the `locate()` function with the GBWT, or with the `seqId()` function with `FastLocate`.
