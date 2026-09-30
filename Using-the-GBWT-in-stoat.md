@@ -58,6 +58,7 @@ Useful functions:
 - **[`find()`](https://github.com/jltsiren/gbwt/blob/master/include/gbwt/gbwt.h#L108)**: Given a node, get the associated search state covering all haplotypes through the node
 - **`extend()`**: A search state can be `extend()`ed to a next node walking out from the current node, which will return a new search state pointing to the next node, with the range corresponding to the subset of the original range that followed this edge to the next node. Thus running a series of `extend()`s from a node along a walk will gradually narrow down the range of haplotypes to those that followed this walk.
 - **`locate()`**: For a regular GBWT, `locate()` finds the path identifiers of the search state. Does not find the actual location of the node in a haplotype path, just which haplotype it's on
+- **[`LF()`](https://github.com/jltsiren/gbwt/wiki/Query-Interface#navigation-and-searching)**: Given a position (a node on a path), get the next node on the path. Offset `i` identifies the path as an offset into the node's list of paths
 
 ### FastLocate (r-index)
 This is how I think the [r-index](https://github.com/jltsiren/gbwt/wiki/Fast-Locate) works.
