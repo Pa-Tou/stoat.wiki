@@ -27,7 +27,7 @@ Each node `v`'s BWT has a local alphabet Σv , comprising of the nodes `w` for w
 For example, node 4's alphabet would be {5, 6}, which are encoded as 0 and 1.
 The top part of the node record shows, for node `v`, for each subsequent node `w`, the pair `(w, BWT.rank(v,w))`, where `BWT.rank(v,w)` is the number of occurrences of the edge `(v',w)` where `v'` comes before `v` in the ordering of nodes.
 That is, for all nodes before `v`, how many have edges to `w`.
-For node 4, the two subsequent nodes are 5 and 6. Node 5 has one edge entering it that comes from a node with id less than 4.
+For node 4, the two outgoing edges go to 5 and 6. Node 5 has one edge entering it that comes from a node with id less than 4.
 
 The bottom part shows the subset of the BWT stored for this node, using the node's local encoding of the alphabet, Σv, rather than the node id itself.
 In a regular BWT, the BWT is sorted by the right context of each character.
