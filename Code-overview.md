@@ -17,6 +17,8 @@ This page goes through the broad steps of the pipeline and where the code can be
   - [LinearRegression](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp#L64)
   - [LogisticRegression](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp#L73)
 - [Writer](https://github.com/Pa-Tou/stoat/blob/main/src/writer.hpp): Write the output
+- [snarl traversals](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_traversals.hpp): This isn't actually a class but I put the code for finding walks through snarls here.
+- [SnarlCoordinates](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_coordinates.hpp): Hold information for finding the reference coordinates of snarls
 
 # Subcommand workflow
 
