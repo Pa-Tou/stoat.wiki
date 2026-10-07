@@ -1,4 +1,4 @@
-This page goes through the broad steps of the pipeline and where the code can be found. The general workflow of the pipeline is to run either `stoat graph` or `stoat vcf` to produce an intermediate genotype file, then run `stoat stats` to do the statistics on it.
+This page goes through the broad steps of the pipeline and where the code can be found. Note that some of the line numbers of the links may be a bit off but they all point to the correct file so there should be enough context to figure out what they're supposed to be pointing at. The general workflow of the pipeline is to run either `stoat graph` or `stoat vcf` to produce an intermediate genotype file, then run `stoat stats` to do the statistics on it.
 
 # Important classes
 - [SnarlDataCollection](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L12-L31): used to store per-snarl information.
@@ -35,19 +35,19 @@ There are two methods for partitioning paths in snarls.
 
 ## [`stoat vcf`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp)
 
-`stoat vcf` runs through the snarls twice: [once](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp#L219) to find all possible paths through every snarl (the potential alleles), and a [second time](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp#L381) to match the samples in the VCF to the alleles found in the snarls. An intermediate snarl file can be written after each of these steps. The general algorithm is:
-1. Fill in the `SnarlDataCollection` with all possible walks through each snarl netgraph (the alleles for the snarl). This is done using the [`get_all_walks_through_snarl()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_traversals.hpp#L14-L26) function. The intermediate snarls file can be written here containing the walks but not genotypes.
+`stoat vcf` runs through the snarls twice: [once](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp#L236) to find all possible paths through every snarl (the potential alleles), and a [second time](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/vcf.cpp#L395) to match the samples in the VCF to the alleles found in the snarls. An intermediate snarl file can be written after each of these steps. The general algorithm is:
+1. Fill in the `SnarlDataCollection` with all possible walks through each snarl netgraph (the alleles for the snarl). This is done using the [`get_all_(haplotype_)walks_through_snarl()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_traversals.hpp#L14-L26) function. The intermediate snarls file can be written here containing the walks but not genotypes.
 2. Find the genotypes of samples in the VCF by calling [`genotype_snarls_by_chr_from_vcf()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L124-L127). Per chromosome (or potentially chunk of VCF, as long as chunks are non-overlapping along the top-level chain), this does: 
-   1. Parse the VCF with a [`VCFParser`](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L28-L36), optionally [resolving](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L88-L99) contradictions in the calls. 
+   1. Parse the VCF with a [`VCFParser`](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L40-L48), optionally [resolving](https://github.com/Pa-Tou/stoat/blob/main/src/vcf_parser.hpp#L88-L99) contradictions in the calls. 
    2. Build an [`EdgeBySampleMatrix`](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp#L21-L24) for the chromosome. For each sample, the matrix stores a boolean for whether or not the sample traverses each edge. The edges found from the VCF are added to the `EdgeBySampleMatrix` by calling [`load_vcf_chunk()`](https://github.com/Pa-Tou/stoat/blob/main/src/matrix.hpp#L53-L55).
-    3. Assign an allele to each sample by calling [`add_alleles_by_sample()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L74-L82) with a [function](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L498-L510) that matches the alleles found in step 1 with the sample's path stored in the edge matrix.
+    3. Assign an allele to each sample by calling [`add_alleles_by_sample()`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.hpp#L74-L82) with a [function](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_data_collection.cpp#L459-L468) that matches the alleles found in step 1 with the sample's path stored in the edge matrix.
 3. Write the SnarlDataCollection to an intermediate file containing genotypes.
 
 ## [`stoat test`](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp)
 
 This is where all the statistics happens. It takes as input a phenotype file and the intermediate genotype file from either `stoat graph` or `stoat vcf`.
-1. The genotypes file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L201) as a `SnarlDataCollection`
-2. The phenotype file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L216) as the appropriate type of [`FeatureBySampleTable`](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp)
+1. The genotypes file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L211) as a `SnarlDataCollection`
+2. The phenotype file is [loaded](https://github.com/Pa-Tou/stoat/blob/main/src/subcommand/test.cpp#L234) as the appropriate type of [`FeatureBySampleTable`](https://github.com/Pa-Tou/stoat/blob/main/src/feature_tables.hpp)
 3. A [`SnarlAnalyzer`](https://github.com/Pa-Tou/stoat/blob/main/src/snarl_analyzer.hpp#L14) puts all the data together with some additional [stats functions](https://github.com/Pa-Tou/stoat/blob/main/src/stats_test.hpp) and does statistics.
 4. The final output is written using a [`Writer`](https://github.com/Pa-Tou/stoat/blob/main/src/writer.hpp#L20)
 
