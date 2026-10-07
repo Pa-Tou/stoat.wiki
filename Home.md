@@ -27,6 +27,7 @@ STOAT can be installed on **Linux** or **macOS**. Follow the appropriate guide b
 
 
 # Understanding the code
+- [Variation graph and snarls background](https://github.com/vgteam/vg/wiki#understanding-our-data-formats)
 - [Code overview](https://github.com/Pa-Tou/stoat/wiki/Code-overview)
 - [Using the GBWT and r-index](https://github.com/Pa-Tou/stoat/wiki/Using-the-GBWT-in-stoat)
 
