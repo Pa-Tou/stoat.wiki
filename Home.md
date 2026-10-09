@@ -17,7 +17,7 @@ STOAT can be installed on **Linux** or **macOS**. Follow the appropriate guide b
 
 # Subcommands
 
-1. Retrieve snarl genotypes
+1. Retrieve snarl genotypes. These two functions write a [snarl genotype file](https://github.com/Pa-Tou/stoat/wiki/Snarl-data-file-format)
     - [`stoat vcf`](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf) from a VCF
     - [`stoat graph`](https://github.com/Pa-Tou/stoat/wiki/stoat-graph) from the graph's embedded paths.
 1. Test for association: [`stoat test`](https://github.com/Pa-Tou/stoat/wiki/stoat-test)
