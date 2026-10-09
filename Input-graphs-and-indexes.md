@@ -37,9 +37,9 @@ GBZ to HG
 vg convert -a {graph-base}.gbz > {graph-base}.hg
 ```
 
-HG/PG to GFA (for use with PanGenie)
+HG/PG to GFA (with W-lines for use with PanGenie)
 ```
-vg convert -B -Q {REF} -f {GRAPH_BASE}.pg > {GRAPH_BASE}.gfa
+vg convert -B -Q {ref} -f {graph-base}.pg > {graph-base}.gfa
 ```
 #### Graph path manipulation
 
