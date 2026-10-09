@@ -37,6 +37,10 @@ GBZ to HG
 vg convert -a {graph-base}.gbz > {graph-base}.hg
 ```
 
+HG/PG to GFA (for use with PanGenie)
+```
+vg convert -B -Q {REF} -f {GRAPH_BASE}.pg > {GRAPH_BASE}.gfa
+```
 #### Graph path manipulation
 
 It is sometimes necessary to specify a reference sample for a graph.
