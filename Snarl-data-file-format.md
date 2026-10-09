@@ -22,7 +22,7 @@ A header might look like:
 #chr1
 #chr2
 #SNARLS
-#START_NODE END_NODE REF START_OFFSET END_OFFSET DEPTH ALLELE_LENGTHS WALKS SEQUENCES sample1 sample2 ...
+#START_NODE END_NODE REF_INDEX START_OFFSET END_OFFSET DEPTH ALLELE_LENGTHS WALKS SEQUENCES sample1 sample2 ...
 ...
 ```
 
@@ -66,7 +66,7 @@ For this graph, which has `path0` as the reference, the following is the output 
 ```
 
 This example contains four haploid samples and four snarls. 
-The snarl `>4 <8` contains two alleles: allele 0 is the deletion with length 0 which takes the walk `>4>8`, and allele 1 is the insertion which has a minimum length of 2 and a maximum length of 3 and takes the walk `>4>5>0>7>8`.
+The snarl `>4 <8`, which is bounded by the right side of node 4 and the left side of node 8, contains two alleles: allele 0 is the deletion with length 0 which takes the walk `>4>8`, and allele 1 is the insertion which has a minimum length of 2 and a maximum length of 3 and takes the walk `>4>5>0>7>8`.
 Since the insertion allele contains a nested snarl `>5 <7`, the corresponding walk contains the step `>0` to indicate that the walk includes a nested snarl with an arbitrary walk between `>5` and `>7`. 
 `path2` takes allele 0 and the other three sample/haplotypes take allele 1.
 
