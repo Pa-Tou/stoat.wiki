@@ -1,4 +1,4 @@
-The `stoat graph` subcommand retrieves the genotypes of the haplotype paths of a graph, for each snarl in the pangenome
+The `stoat graph` subcommand retrieves the genotypes of the haplotype paths of a graph, for each snarl in the pangenome.
 The input is a variation graph with haplotype paths.
 Within each snarl, paths are partitioned based on the walk they take through the snarl.
 
@@ -6,9 +6,10 @@ After running `stoat graph`, see [how to run `stoat test`](https://github.com/Pa
 
 ## Preparing the graph
 
-`stoat graph` takes as input a variation graph and a [distance index](https://github.com/vgteam/vg/wiki/Index-Types#distance-index).
+`stoat graph` takes as input a variation graph, a [distance index](https://github.com/vgteam/vg/wiki/Index-Types#distance-index), and (optionally) an r-index.
 The variation graph can be in `.hg`, `.pg`, or `.gbz` format (from [libbdsg](https://github.com/vgteam/libbdsg) and [gbwtgraph](https://github.com/jltsiren/gbwtgraph)).
-Instructions for converting between graph formats and building the distance index can be found [here](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes)
+If the variation graph is in `.gbz` format, it is highly recommended to use an r-index as this will speed up the computation considerably.
+Instructions for converting between graph formats and building the distance index can be found [here](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes).
 
 ## Running `stoat graph`
 
@@ -20,8 +21,9 @@ stoat graph --graph <graph.hg> --distance-index <graph.dist> -o <output_director
 
 ### Reference paths
 
-If there isn't a reference-sense path in the graph, the reference paths specified by `--reference-chrs` will be used. 
-If there is no reference-sense path and `--reference-chrs` was not given, or if the reference did not traverse the variant, then any sample that traversed the variant may be used as reference path. 
+The reference paths specified by `--reference-file` and/or `--reference-prefix` will be used for specifying coordinates of the variants. 
+If reference paths were not specified (or did not traverse a given snarl), then reference-sense paths will be used. 
+If neither are present, then any sample that traversed the variant may be used as reference path. 
 
 ## Output
 
@@ -31,23 +33,27 @@ It is the same format as [stoat vcf](https://github.com/Pa-Tou/stoat/wiki/stoat-
 ## `stoat graph` full list of arguments
 
 ```
-usage: stoat graph -g [graph] -d [distance index] [options]
+Usage: stoat graph -g [graph] -d [distance index] [options]
 Retrieves snarl genotypes based on the haplotype paths present in the graph
 
 input:
-  -g, --graph FILE                   Use this graph (only hash graph works for now) (required)
+  -g, --graph FILE                   Use this graph (required)
+  -G, --r-index FILE                 Use this r-index (optional, requires -g be a gbz)
   -d, --distance-index FILE          Use this distance index (required if -s is not given)
 
 output:
   -o, --output DIR                   Output directory name [stoat_output]
-  -L, --allele-lengths               Find the lengths of alleles (they will be NA without this flag). This makes stoat slow.
+  -L, --find-alleles                 Find the walks and lengths of alleles (they will be "." without this flag). This is slow if not using the r-index.
   -u, --no-bgzip                     Don't compress the output file with bgzip
 
 options:
   -t, --threads N                    Number of threads to use
   -V, --verbose INT                  Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace)
   -l, --allele-size-limit INT        Don't report variants smaller than this [0]
-  -r, --reference-chrs FILE          Path to the chromosome reference file, one path name per line. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M).
+  -R, --reference-file FILE          Path to the reference file, one path name per line. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M).
+  -r, --reference-prefix NAME        The prefix of paths to be used as references. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M).
                                      If not given, use any reference-sense paths in the graph as the references
+  -a, --ascii                        Print the STOAT ascii art banner
   -h, --help                         Print this help message
+
 ```
