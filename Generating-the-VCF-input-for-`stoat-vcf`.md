@@ -1,6 +1,9 @@
 `stoat vcf` takes as input a VCF file representing the variants present in a set of samples. 
-These variants must be represented relative to the pangenome graph used by `stoat vcf`. 
-To produce such a VCF, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake), specifically the [genotyping pipeline](https://github.com/vgteam/vg_snakemake?tab=readme-ov-file#genotype-variants-in-the-pangenome-from-short-reads-mapping).
+These variants must be represented relative to the pangenome graph used by `stoat vcf` and include the path through the graph of each allele. 
+To produce such a VCF, we recommend using the [vg snakemake pipeline](https://github.com/vgteam/vg_snakemake), specifically the [genotyping pipeline](https://github.com/vgteam/vg_snakemake?tab=readme-ov-file#genotype-variants-in-the-pangenome-from-short-reads-mapping), or [our branch](https://github.com/xchang1/pangenie/tree/ref-id) of PanGenie.
+
+
+## Genotyping with vg call
 
 Briefly, sequencing reads are mapped with `vg giraffe`, the coverage is computed with `vg pack`, and genotypes are predicted with `vg call`.
 Minimal commands would look like:
@@ -36,6 +39,7 @@ gt_min_var_len: 0                               # Genotype all sizes of variants
 The pipeline can be run as described [here](https://github.com/vgteam/vg_snakemake?tab=readme-ov-file#genotype-variants-in-the-pangenome-from-short-reads-mapping), or on an HPC as described [here](https://github.com/vgteam/vg_snakemake?tab=readme-ov-file#recommendations-to-adapt-the-workflow-to-an-hpc).
 
 
+
 ### Merge the VCFs
 
 The VCFs across several samples are then merged using `bcftools merge`, merging multi-allelic records by ID (`-m id`).
@@ -53,3 +57,28 @@ bcftools merge --file-list <(tail -n +2 [sample_list] | awk  -v OFS='' '{print "
 ```
 
 > Note: before merging, each sample VCF should be indexed with `bcftools index -f [sample_vcf]`
+
+## Genotyping with PanGenie
+### Pre-processing the graph
+The pangenome graph must be pre-processed before running PanGenie using [this pipeline](https://github.com/xchang1/pangenie/tree/ref-id/pipelines/prepare-vcf-from-MC).
+The VCF file can be built using `vg deconstruct --all-snarls -P` and `vcfbub -l 0 -r 100000`.
+The gfa must contain W-lines (see [wiki](https://github.com/Pa-Tou/stoat/wiki/Input-graphs-and-indexes#graphs)).
+
+### Running PanGenie
+If the graph contains haploid samples, these will need to be converted to diploid.
+This can be done with bcftools, and sed to convert `1/1` to `1|1` as PanGenie expects.
+```
+bcftools +fixploidy -O v {input.vcf} -- -f 2 | sed 's/\([0-9*]\)\/\([0-9]*\)/\\1|\\2/g' > {output.vcf}
+```
+
+Then run PanGenie's indexing step:
+```
+PanGenie-index -v {input.vcf} -r {input.fasta} -o {pangenie_prefix}
+```
+
+And genotype:
+```
+PanGenie -f {pangenie_prefix} -i {reads} -s {sample}
+```
+
+As with `vg call`, the sample VCFs can then be [merged](#merge-the-vcfs).
