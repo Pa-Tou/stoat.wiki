@@ -4,14 +4,14 @@ The output varies slightly depending on which test is being run.
 | Column | Present for which test? | Content |
 | --- | --- | --- |
 | **CHR** | all | Chromosome name |
-| **START_OFFSET**/**END_OFFSET** | all | Start/end position of the snarl. If it's a nested snarl not on the reference, this will be the coordinates of the first parent snarl on the reference. |
+| **START_OFFSET**/**END_OFFSET** | all | Start/end position of the snarl. If it's a nested snarl not on the reference, this will be the coordinates of the lowest ancestor snarl on the reference. |
 | **START_NODE**/**END_NODE** | all | Identifier for the snarl, as the start and end nodes with orientations pointing into the snarl |
 | **ALLELE_LENGTHS** | all | Comma-separated list of the lengths of each allele. For complex variants (which contain nested variants), there could be multiple possible lengths so they are represented as a range (min/max). A SNP will appear as 1,1[,1...]. A simple INDEL will have one zero-length allele and the other non-zero. |
 | **DEPTH** | all | How deeply nested is the variant? 1 for top-level variant, 2 for nested within a top-level variant, etc. |
-| **P_FISHER**/**P_CHI2** | chi2 | P-values calculated using Fisher's exact test (if two alleles) or the Chi-squared test. |
-|  **ALLELE_COUNT_PER_PHENO** | chi2 | Encodes the allele distribution across the two phenotype groups for each path in a snarl. Each entry is formatted as `X:Y,X':Y',...` where `X:Y` represents one path (allele), with `X` being the count of samples in group 0 and `Y` in group 1. Commas separate multiple paths (alleles) within the same snarl.  |
 | **P** | not chi2 |P-values calculated using the regression model. |
-| **ALLELE_COUNT** | not chi2 | For each allele, how many samples take this allele. Comma separated list. |
+| **P_FISHER**/**P_CHI2** | chi2 | P-values calculated using Fisher's exact test (if two alleles) or the Chi-squared test. |
+| **ALLELE_COUNT** | not chi2 | For each allele, how many haplotypes take this allele. Comma separated list. |
+|  **ALLELE_COUNT_PER_PHENO** | chi2 | For each allele (comma-separated), how many haplotypes in each phenotype group take this allele (colon-separated). Each entry is formatted as `X:Y,X':Y',...` where `X:Y` represents the counts for one path (allele), with `X` being the count of samples in group 0 and `Y` in group 1.  |
 | **GENE** | eqtl | Gene name |
 
 ### Example of an output file
