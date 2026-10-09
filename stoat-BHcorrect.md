@@ -4,5 +4,5 @@
 
 ## Usage
 ```
-stoat BHcorrect --tsv [tsv file] --p-index [index of p-value column (1-indexed)] --adjusted-p-index [index of adjusted p-value column]
+stoat BHcorrect --tsv [stoat.assoc.pvalues.tsv.gz]
 ```
