@@ -134,7 +134,9 @@ Snarls where we expect low power can be excluded from the tests using two filter
 ### `stoat test` full list of arguments
 
 ```
+Stoat v0.0.4
 Usage: stoat test [options]
+Output: stoat.assoc.pvalues.tsv.gz written to the specified output directory
 
   -g, --genotype FILE             Path to the genotype file from stoat graph or stoat vcf
   -m, --method STR                Which test method to use: chi2 (Fisher/Chi-Squared), linreg (linear regression), 
@@ -143,13 +145,14 @@ Usage: stoat test [options]
   -P, --gene-position FILE        Path to the gene position file (activates the eQTL testing mode)
   -w, --max-gene-distance INT     Include snarls up to this distance from the gene when looking for eQTLs [1000000]
   -c, --covariate FILE            Path to the covariate file
-  -C, --covar-name NAME           Covariate column name(s) used
-  -I, --min-individuals INT       Minimum number of individuals per snarl [0]
+  -C, --covar-name NAME           Covariate column name(s) used (default: use all covariates in file)
+  -I, --min-individuals INT       Minimum number of individuals with at least one allele in the snarl [2]
   -M, --maf FLOAT                 Minimum allele frequency threshold [0.05]
   -t, --threads INT               Number of threads to use [1]
   -V, --verbose INT               Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace) [2]
   -o, --output FILE               Output directory name [stoat_output]
   -u, --no-bgzip                  Don't compress the output file with bgzip
+  -a, --ascii                     Print the STOAT ascii art banner
   -h, --help                      Print this help message
 ```
 
