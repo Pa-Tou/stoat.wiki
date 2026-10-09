@@ -27,8 +27,9 @@ If neither are present, then any sample that traversed the variant may be used a
 
 ## Output
 
-The tsv output contains one locus per line. 
-It is the same format as [stoat vcf](https://github.com/Pa-Tou/stoat/wiki/stoat-vcf#output).
+The output is written to a file `snarl_genotypes.tsv.gz` in the specified output directory.
+The tsv output contains one locus per line.
+The format is described [here](https://github.com/Pa-Tou/stoat/wiki/Snarl-data-file-format).
 
 ## `stoat graph` full list of arguments
 
