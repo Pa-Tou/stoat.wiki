@@ -39,7 +39,7 @@ Retrieves snarl genotypes based on the haplotype paths present in the graph
 input:
   -g, --graph FILE                   Use this graph (required)
   -G, --r-index FILE                 Use this r-index (optional, requires -g be a gbz)
-  -d, --distance-index FILE          Use this distance index (required if -s is not given)
+  -d, --distance-index FILE          Use this distance index
 
 output:
   -o, --output DIR                   Output directory name [stoat_output]
