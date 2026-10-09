@@ -79,22 +79,28 @@ See [more information about the output below](#output).
 ### `stoat vcf` full list of arguments
 
 ```
+Stoat v0.0.4
 Usage: stoat vcf [options]
+
+There are three ways to launch stoat vcf:
+Case 1 (snarl path decomposition): -g graph_path -G r-index_path -d dist_path
+Case 2 (snarl path decomposition and genotyping): -g graph_path -G r-index_path -d dist_path -v vcf_path
+Case 3 (snarl genotyping): -s snarl_path -v vcf_path
+Output: snarl_info.tsv.gz and/or snarl_genotypes.tsv.gz written to given output directory
 
   -g, --graph FILE                Path to the graph file (must be .gbz format)
   -G, --r-index FILE              Use this r-index
   -d, --dist FILE                 Path to the distance index file
+  -s, --snarl FILE                Path to the snarl file (use this intermediate file instead of loading the graph, snarl_info.tsv.gz)
   -v, --vcf FILE                  Path to the VCF file
-  -s, --snarl FILE                Path to the snarl file
   -R, --reference-file FILE       Path to the chromosome reference file, one path name per line (optional)
-  -r, --reference-prefix NAME     The prefix of paths to be used as references. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M). (optional)
+  -r, --reference-prefix NAME     The prefix of paths to be used as references. (optional)
   -f, --resolve-vcf               Resolve conflicting calls in the VCF that may arise in nested snarls. This may be slow (pangenie vcf not supported)
   -t, --threads INT               Number of threads to use [1]
   -V, --verbose INT               Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace) [2]
   -o, --output FILE               Output directory name [stoat_output]
   -u, --no-bgzip                  Don't compress the output file with bgzip
-  -a, --ascii                     Print the STOAT ascii art banner
-  -h, --help                      Print this help message
+  -a, --ascii                     Print the STOAT ascii art b
 
 ```
 
