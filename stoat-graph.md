@@ -34,12 +34,14 @@ The format is described [here](https://github.com/Pa-Tou/stoat/wiki/Snarl-data-f
 ## `stoat graph` full list of arguments
 
 ```
+Stoat v0.0.4
 Usage: stoat graph -g [graph] -d [distance index] [options]
 Retrieves snarl genotypes based on the haplotype paths present in the graph
+Output: snarl_genotypes.tsv.gz written to the specified output directory
 
 input:
   -g, --graph FILE                   Use this graph (required)
-  -G, --r-index FILE                 Use this r-index (optional, requires -g be a gbz)
+  -G, --r-index FILE                 Use this r-index (recommended, requires -g be a gbz)
   -d, --distance-index FILE          Use this distance index
 
 output:
@@ -51,10 +53,9 @@ options:
   -t, --threads N                    Number of threads to use
   -V, --verbose INT                  Verbosity level (0=error, 1=warn, 2=info, 3=debug, 4=trace)
   -l, --allele-size-limit INT        Don't report variants smaller than this [0]
-  -R, --reference-file FILE          Path to the reference file, one path name per line. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M).
-  -r, --reference-prefix NAME        The prefix of paths to be used as references. These paths must be REFERENCE- or GENERIC-sense paths (check with vg paths -M).
-                                     If not given, use any reference-sense paths in the graph as the references
+  -R, --reference-file FILE          Path to the reference file, one path name per line.
+  -r, --reference-prefix NAME        The prefix of paths to be used as references.
+                                     If references are not given, use any reference-sense paths in the graph. Check paths with vg paths -M
   -a, --ascii                        Print the STOAT ascii art banner
   -h, --help                         Print this help message
-
 ```
