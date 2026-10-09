@@ -59,6 +59,7 @@ bcftools merge --file-list <(tail -n +2 [sample_list] | awk  -v OFS='' '{print "
 > Note: before merging, each sample VCF should be indexed with `bcftools index -f [sample_vcf]`
 
 ## Genotyping with PanGenie
+For full instructions, see the [PanGenie documentation](https://pangenie.readthedocs.io/en/latest/).
 ### Pre-processing the graph
 The pangenome graph must be pre-processed before running PanGenie using [this pipeline](https://github.com/xchang1/pangenie/tree/ref-id/pipelines/prepare-vcf-from-MC).
 The VCF file can be built using `vg deconstruct --all-snarls -P` and `vcfbub -l 0 -r 100000`.
